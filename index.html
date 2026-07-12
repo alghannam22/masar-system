@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصّة مسار — إدارة طلبات المؤتمر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginScreen" style="min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;"></div>
+<div class="app" id="appRoot" style="display:none;">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">مس</div>
+      <div class="brand-text">
+        <h1>مسار</h1>
+        <span>إدارة طلبات المؤتمر</span>
+      </div>
+    </div>
+    <nav class="nav-group" id="navGroup"></nav>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <div class="avatar" id="avatarInit">ن</div>
+        <div class="who">
+          <b id="userName">نورة القحطاني</b>
+          <span id="userRole">اللجنة المالية</span>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm" style="width:100%;margin-top:12px;" onclick="doLogout()">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h2 id="pageTitle">لوحة التحكم</h2>
+        <div class="sub" id="pageSub">نظرة عامة على أداء الطلبات</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-accent" id="newReqBtn" onclick="go('create-request')">+ طلب جديد</button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div id="modalRoot" class="modal-overlay" style="display:none;" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
